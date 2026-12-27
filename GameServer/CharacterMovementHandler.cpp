@@ -333,8 +333,8 @@ void CUser::ZoneChange(uint16 sNewZone, float x, float z)
 		_START_POSITION * pStartPosition = g_pMain->GetStartPosition(sNewZone);
 		if (pStartPosition != nullptr) 
 		{
-			x = (float)(GetNation() == KARUS ? pStartPosition->sKarusX : pStartPosition->sElmoradX + myrand(0, pStartPosition->bRangeX)); 
-			z =	(float)(GetNation() == KARUS ? pStartPosition->sKarusZ : pStartPosition->sElmoradZ + myrand(0, pStartPosition->bRangeZ));
+			x = (float)((GetNation() == KARUS ? pStartPosition->sKarusX : pStartPosition->sElmoradX) + myrand(0, pStartPosition->bRangeX)); 
+			z =	(float)((GetNation() == KARUS ? pStartPosition->sKarusZ : pStartPosition->sElmoradZ) + myrand(0, pStartPosition->bRangeZ));
 		}
 	}
 
