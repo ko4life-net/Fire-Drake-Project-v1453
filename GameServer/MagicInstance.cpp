@@ -363,7 +363,15 @@ SkillUseResult MagicInstance::CheckSkillPrerequisites()
 
 				int64 DiffrentMilliseconds = (int64(UNIXTIME) * 1000) - (int64(itr->second) * 1000);
 
-				if (DiffrentMilliseconds > 0 && DiffrentMilliseconds < int32(pSkill->sReCastTime * 100) && pSkill->bType[0] != 9 && !bIsRecastingSavedMagic)
+				int32 nRecastMilliseconds = int32(pSkill->sReCastTime * 100);
+
+				// UNIXTIME only ticks once a second, so a difference of 0 means "used within this same second",
+				// not "the cooldown is over". Only skills that recast in under a second may repeat that quickly,
+				// e.g. each arrow of "Multiple Shot" reaches us as its own packet.
+				bool bOnCooldown = DiffrentMilliseconds < nRecastMilliseconds
+					&& (DiffrentMilliseconds > 0 || (DiffrentMilliseconds == 0 && nRecastMilliseconds >= 1000));
+
+				if (bOnCooldown && pSkill->bType[0] != 9 && !bIsRecastingSavedMagic)
 					return SkillUseFail;
 				else
 					pCaster->m_CoolDownList.erase(nSkillID);
